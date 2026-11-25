@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Styled Table</title>
+
+    <style>
+        table {
+            width: 30%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+
+        .name {
+            background-color: lightpink;
+        }
+
+        .java {
+            background-color: lightgreen;
+        }
+
+        .python {
+            background-color: lightyellow;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Marks</h2>
+
+    <table>
+        <tr>
+            <th colspan="3">Student Information</th>
+        </tr>
+
+        <tr>
+            <th rowspan="2">Name</th>
+            <th colspan="2">Marks</th>
+        </tr>
+
+        <tr>
+            <th>Java</th>
+            <th>Python</th>
+        </tr>
+
+        <tr>
+            <td class="name">Ravi</td>
+            <td class="java">85</td>
+            <td class="python">90</td>
+        </tr>
+
+        <tr>
+            <td class="name">Sita</td>
+            <td class="java">92</td>
+            <td class="python">88</td>
+        </tr>
+
+        <tr>
+            <td class="name">Geetha</td>
+            <td class="java">96</td>
+            <td class="python">91</td>
+        </tr>
+
+    </table>
+
+</body>
+</html>

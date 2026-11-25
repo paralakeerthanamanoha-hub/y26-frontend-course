@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>CarePoint Hospital</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef6ff;
+            color: #193654;
+        }
+
+        header {
+            background: #124c67;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        header span {
+            color: #70e0e9;
+        }
+
+        nav {
+            background: #66e3f1;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        main {
+            padding: 25px 8%;
+        }
+
+        .hero {
+            background: #d8ecff;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #1677a8;
+        }
+
+        .emergency {
+            background: #ffe5e5;
+            color: #b52232;
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .emergency img {
+            width: 150px;
+            border-radius: 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        article {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #d5e4f2;
+        }
+
+        article img {
+             width: 100%;
+             height: 220px;
+             object-fit: contain;
+             background: #eaf4ff;
+             border-radius: 10px;
+}
+        
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 500px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #c5d8e9;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #1677a8;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+        }
+
+        footer {
+            background: #123b67;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏥 CarePoint <span>Hospital</span></h1>
+    <p>Healing with Care, Serving with Love</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#appointment">Appointment</a>
+</nav>
+
+<main id="home">
+
+    <section class="hero">
+        <h2>Your Health Comes First 💙</h2>
+        <p>Expert doctors, modern care and a healthier tomorrow.</p>
+        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1000&q=80"
+             alt="Hospital building">
+    </section>
+
+    <section class="emergency">
+        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=500&q=80"
+             alt="Emergency medical ambulance">
+        <div>
+            <h2>🚨 Emergency Care — 24/7</h2>
+            <p>Emergency assistance available day and night.</p>
+            <p><strong>Ambulance Helpline: 108</strong></p>
+            <a href="tel:108">Call for Emergency</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+
+        <div class="cards">
+            <article>
+                <h3>❤️ Cardiology</h3>
+                <p>Advanced heart care.</p>
+            </article>
+
+            <article>
+                <h3>🧠 Neurology</h3>
+                <p>Brain and nerve treatment.</p>
+            </article>
+
+            <article>
+                <h3>🦴 Orthopedics</h3>
+                <p>Bone and joint care.</p>
+            </article>
+
+            <article>
+                <h3>🚑 Emergency</h3>
+                <p>Immediate medical assistance.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="doctors">
+        <h2>Meet Our Doctors</h2>
+
+        <div class="cards">
+            <article>
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=500&q=80"
+                     alt="Doctor">
+                <h3>Dr. Rahul Sharma</h3>
+                <p>Cardiologist</p>
+            </article>
+
+            <article>
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80"
+                     alt="Doctor">
+                <h3>Dr. Priya Reddy</h3>
+                <p>General Physician</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="appointment">
+        <h2>Book an Appointment</h2>
+
+        <form>
+            <label for="name">Patient Name</label>
+            <input type="text" id="name" placeholder="Enter name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter email" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" pattern="[0-9]{10}"
+                   maxlength="10" placeholder="10-digit number" required>
+
+            <label for="doctor">Choose Doctor</label>
+            <select id="doctor" required>
+                <option value="">Select doctor</option>
+                <option>Dr. Rahul Sharma</option>
+                <option>Dr. Priya Reddy</option>
+            </select>
+
+            <label for="date">Appointment Date</label>
+            <input type="date" id="date" required>
+
+            <label for="message">Health Concern</label>
+            <textarea id="message" placeholder="Describe your concern"></textarea>
+
+            <button type="submit">Book Appointment</button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CarePoint Hospital | Your Health, Our Priority ❤️</p>
+</footer>
+
+</body>
+</html>

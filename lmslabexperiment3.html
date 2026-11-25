@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Crave Corner</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #fff4e8;
+            color: #472719;
+        }
+
+        /* FLEXBOX HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            background: #472719;
+            color: white;
+            padding: 20px 7%;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+        }
+
+        nav a:hover {
+            color: #ffc857;
+        }
+
+        /* MAIN */
+        main {
+            padding: 25px 7%;
+        }
+
+        .hero {
+            background: #f05a36;
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .hero button {
+            background: #472719;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: #d94b2b;
+        }
+
+        /* GRID */
+        .restaurants {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .food-card {
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px #ead8c7;
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .food {
+            background: #ffe2b8;
+            padding: 25px;
+            text-align: center;
+            font-size: 45px;
+            border-radius: 12px;
+        }
+
+        .food-card p {
+            color: #777;
+        }
+
+        .price {
+            color: #e55232;
+            font-weight: bold;
+        }
+
+        /* CONTAINER QUERY */
+        .restaurants {
+            container-type: inline-size;
+        }
+
+        @container (min-width: 350px) {
+            .food-card h3 {
+                font-size: 20px;
+            }
+        }
+
+        /* TABLET */
+        @media (min-width: 600px) {
+            .restaurants {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* DESKTOP */
+        @media (min-width: 900px) {
+            .restaurants {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        footer {
+            background: #472719;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍔 Crave Corner</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#restaurants">Restaurants</a>
+        <a href="#offers">Offers</a>
+    </nav>
+</header>
+
+<main id="home">
+
+    <section class="hero" id="offers">
+        <h2 style="color:white;">Good Food, Great Mood! 🍕</h2>
+        <p>Your favourite meals delivered with love.</p>
+        <button>Explore Food</button>
+    </section>
+
+    <section id="restaurants">
+        <h2>🍽️ Popular Restaurants</h2>
+
+        <div class="restaurants">
+
+            <article class="food-card">
+                <div class="food">🍕</div>
+                <h3>Pizza Palace</h3>
+                <p>Italian • Pizza & Pasta</p>
+                <p>⭐ 4.8 | 25 mins</p>
+                <span class="price">₹199 onwards</span>
+            </article>
+
+            <article class="food-card">
+                <div class="food">🍔</div>
+                <h3>Burger House</h3>
+                <p>Fast Food • Burgers</p>
+                <p>⭐ 4.5 | 20 mins</p>
+                <span class="price">₹149 onwards</span>
+            </article>
+
+            <article class="food-card">
+                <div class="food">🍜</div>
+                <h3>Noodle Nation</h3>
+                <p>Chinese • Noodles</p>
+                <p>⭐ 4.6 | 30 mins</p>
+                <span class="price">₹179 onwards</span>
+            </article>
+
+            <article class="food-card">
+                <div class="food">🍰</div>
+                <h3>Sweet Treats</h3>
+                <p>Desserts • Cakes</p>
+                <p>⭐ 4.7 | 15 mins</p>
+                <span class="price">₹99 onwards</span>
+            </article>
+
+            <article class="food-card">
+                <div class="food">🍛</div>
+                <h3>Spice Hub</h3>
+                <p>Indian • Biryani</p>
+                <p>⭐ 4.9 | 25 mins</p>
+                <span class="price">₹219 onwards</span>
+            </article>
+
+            <article class="food-card">
+                <div class="food">☕</div>
+                <h3>Cafe Bliss</h3>
+                <p>Cafe • Coffee & Snacks</p>
+                <p>⭐ 4.4 | 15 mins</p>
+                <span class="price">₹129 onwards</span>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Crave Corner | Made with ❤️ & good food</p>
+</footer>
+
+</body>
+</html>

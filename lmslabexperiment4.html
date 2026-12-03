@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusSphere - KLU</title>
+
+<style>
+/* LIGHT THEME */
+:root {
+    --primary-color: #176b57;
+    --bg-color: #f5f7f0;
+    --card-bg: #ffffff;
+    --text-color: #203c35;
+    --border-color: #dce8df;
+    --shadow: 0 8px 25px #174f3b15;
+    --accent-color: #d4a94f;
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+    --primary-color: #80d8b6;
+    --bg-color: #101f1b;
+    --card-bg: #1b3029;
+    --text-color: #edf7f0;
+    --border-color: #345044;
+    --shadow: 0 8px 25px #00000035;
+    --accent-color: #e8c477;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.4s, color 0.4s;
+}
+
+/* HEADER */
+header {
+    background: var(--card-bg);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--border-color);
+}
+
+header h1 {
+    color: var(--primary-color);
+    font-size: 25px;
+}
+
+header h1 span {
+    color: var(--accent-color);
+}
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--accent-color);
+}
+
+button {
+    background: var(--primary-color);
+    color: white;
+    border: 2px solid transparent;
+    padding: 11px 17px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--accent-color);
+    color: #203c35;
+    transform: translateY(-3px);
+}
+
+/* MAIN SECTION */
+main {
+    padding: 30px 7%;
+}
+
+/* WELCOME BANNER */
+.welcome {
+    background: linear-gradient(120deg, #145443, #258b70, #9bbd91);
+    color: white;
+    padding: 32px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px #176b5725;
+}
+
+.welcome h2 {
+    font-size: 28px;
+    margin-top: 0;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    container-type: inline-size;
+}
+
+/* CARDS */
+.card {
+    background: var(--card-bg);
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s,
+                background 0.4s;
+    animation: appear 0.8s ease both;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 28px #176b5730;
+}
+
+.card h3 {
+    color: var(--primary-color);
+    font-size: 20px;
+}
+
+.card p {
+    line-height: 1.6;
+}
+
+.card a {
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.card a:hover {
+    color: var(--accent-color);
+}
+
+/* HAS SELECTOR */
+.card:has(.urgent) {
+    border-left: 5px solid #dc8064;
+}
+
+.urgent {
+    color: #dc8064;
+    font-weight: bold;
+}
+
+/* CONTAINER QUERY */
+@container (max-width: 500px) {
+    .card {
+        padding: 16px;
+    }
+
+    .card h3 {
+        font-size: 17px;
+    }
+}
+
+/* ANIMATION */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FOOTER */
+footer {
+    background: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 650px) {
+    header {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 Campus<span>Sphere</span></h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#services">Services</a>
+    </nav>
+
+    <button onclick="changeTheme()" id="themeBtn">
+        🌙 Dark Mode
+    </button>
+</header>
+
+<main id="home">
+
+    <section class="welcome">
+        <h2>Welcome to Your Campus! ✨</h2>
+        <p>Explore, Connect and Make Every Campus Day Count.</p>
+        <p>Your university life, all in one place.</p>
+    </section>
+
+    <h2>🌿 Your Campus Dashboard</h2>
+
+    <section class="dashboard">
+
+        <article class="card" id="events">
+            <h3>🎉 Campus Events</h3>
+            <p>Discover exciting events happening around your campus.</p>
+            <p>📅 Tech Fest – December 05</p>
+            <p>🎤 Cultural Night – December 12</p>
+            <a href="#">Explore Events →</a>
+        </article>
+
+        <article class="card" id="clubs">
+            <h3>🎨 Student Clubs</h3>
+            <p>Find your passion and connect with students.</p>
+            <p>💻 Coding Club</p>
+            <p>📸 Photography Club</p>
+            <a href="#">Join a Club →</a>
+        </article>
+
+        <article class="card" id="announcements">
+            <h3>📢 Announcements</h3>
+            <p class="urgent">🔴 Important: Upcoming examination registration!</p>
+            <p>📌 Assignment submission reminder.</p>
+            <p>📌 New campus updates available.</p>
+            <a href="https://lms.kluniversity.in/mod/forum/view.php?id=143720">
+                View Announcements →
+            </a>
+        </article>
+
+        <article class="card" id="services">
+            <h3>🏫 Campus Services</h3>
+            <p>Access useful student facilities in one place.</p>
+            <p>📚 Digital Library</p>
+            <p>🚌 Transport Facilities</p>
+            <a href="#">View Services →</a>
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 KLU CampusSphere | Learn • Connect • Grow ✨</p>
+</footer>
+
+<script>
+function changeTheme() {
+    let body = document.body;
+    let button = document.getElementById("themeBtn");
+
+    if (body.getAttribute("data-theme") === "dark") {
+        body.setAttribute("data-theme", "light");
+        button.innerHTML = "🌙 Dark Mode";
+    } else {
+        body.setAttribute("data-theme", "dark");
+        button.innerHTML = "☀️ Light Mode";
+    }
+}
+</script>
+
+</body>
+</html>

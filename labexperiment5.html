@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KLU EnrollEase</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f2;
+            color: #263b32;
+        }
+
+        header {
+            background: #183e32;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #a8e6c4;
+        }
+
+        header p {
+            margin-bottom: 0;
+        }
+
+        main {
+            padding: 30px 8%;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #245744, #5d9b79);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            margin-top: 0;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            border-bottom: 4px solid #63a982;
+            box-shadow: 0 4px 12px #183e3212;
+        }
+
+        .stat h2 {
+            color: #32815c;
+            margin: 5px 0;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #183e3212;
+            margin-bottom: 22px;
+        }
+
+        select {
+            padding: 12px;
+            border: 1px solid #b9d3c4;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 300px;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #245744;
+            color: white;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e0e9e3;
+        }
+
+        tr:hover {
+            background: #f0f8f2;
+        }
+
+        .status {
+            color: #24794e;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #c17b25;
+            font-weight: bold;
+        }
+
+        .result {
+            background: #e8f5ed;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #183e32;
+            color: black;
+            text-align: center;
+            padding: 18px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 650px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 550px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌿 KLU EnrollEase</h1>
+    <p>Smart Course Enrollment Management Portal</p>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <h2>Welcome, Student! 🎓</h2>
+        <p>Explore courses, check enrollment records and
+           manage your academic journey.</p>
+    </section>
+
+    <h2>📊 Enrollment Overview</h2>
+
+    <section class="stats">
+        <div class="stat">
+            <p>Total Students</p>
+            <h2 id="totalStudents">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Enrolled Students</p>
+            <h2 id="enrolledStudents">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Pending Applications</p>
+            <h2 id="pendingStudents">0</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>🔍 Find Students by Department</h2>
+
+        <label for="department">Select Department:</label><br>
+
+        <select id="department" onchange="displayRecords()">
+            <option value="All">All Departments</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+        </select>
+
+        <h3>Student Records</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll Number</th>
+                    <th>Course</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+        </table>
+    </section>
+
+    <section class="panel">
+        <h2>📚 Course Analysis</h2>
+
+        <label for="course">Select Course:</label><br>
+
+        <select id="course" onchange="displayRecords()">
+            <option value="JavaScript">JavaScript</option>
+            <option value="React JS">React JS</option>
+            <option value="Python">Python</option>
+        </select>
+
+        <div class="result" id="courseResult"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 KLU EnrollEase | Learn • Enroll • Succeed 🌿</p>
+</footer>
+
+<script>
+
+// ARRAY OF OBJECTS
+const enrollments = [
+    {studentName: "Arun", rollNumber: "101", courseName: "JavaScript", department: "CSE", status: "Enrolled"},
+    {studentName: "Priya", rollNumber: "102", courseName: "React JS", department: "CSE", status: "Enrolled"},
+    {studentName: "Kumar", rollNumber: "103", courseName: "JavaScript", department: "CSE", status: "Pending"},
+    {studentName: "Divya", rollNumber: "104", courseName: "Python", department: "IT", status: "Enrolled"},
+    {studentName: "Ravi", rollNumber: "105", courseName: "Python", department: "IT", status: "Enrolled"},
+    {studentName: "Sneha", rollNumber: "106", courseName: "JavaScript", department: "ECE", status: "Enrolled"},
+    {studentName: "Rahul", rollNumber: "107", courseName: "React JS", department: "ECE", status: "Pending"}
+];
+
+// DISPLAY RECORDS
+function displayRecords() {
+
+    let dept = document.getElementById("department").value;
+    let course = document.getElementById("course").value;
+
+    // FILTER METHOD
+    let filtered = enrollments.filter(student =>
+        dept === "All" || student.department === dept
+    );
+
+    // DISPLAY TABLE
+    let table = document.getElementById("studentTable");
+    table.innerHTML = "";
+
+    filtered.forEach(student => {
+        table.innerHTML += `
+            <tr>
+                <td>${student.studentName}</td>
+                <td>${student.rollNumber}</td>
+                <td>${student.courseName}</td>
+                <td>${student.department}</td>
+                <td class="${student.status === 'Enrolled' ? 'status' : 'pending'}">
+                    ${student.status}
+                </td>
+            </tr>
+        `;
+    });
+
+    // MAP METHOD
+    let courseStudents = filtered.filter(student =>
+        student.courseName === course
+    );
+
+    let names = courseStudents.map(student =>
+        student.studentName
+    );
+
+    // REDUCE METHOD
+    let total = courseStudents.reduce((count, student) =>
+        count + (student.status === "Enrolled" ? 1 : 0), 0
+    );
+
+    document.getElementById("courseResult").innerHTML =
+        "<strong>Selected Department:</strong> " + dept +
+        "<br><strong>Selected Course:</strong> " + course +
+        "<br><strong>Students:</strong> " +
+        (names.length ? names.join(", ") : "No students found") +
+        "<br><strong>Total Enrolled in " + course + ":</strong> " + total;
+    
+    // OVERALL STATISTICS
+    let enrolled = enrollments.filter(s => s.status === "Enrolled").length;
+    let pending = enrollments.filter(s => s.status === "Pending").length;
+
+    document.getElementById("totalStudents").innerText = enrollments.length;
+    document.getElementById("enrolledStudents").innerText = enrolled;
+    document.getElementById("pendingStudents").innerText = pending;
+}
+
+// INITIAL DISPLAY
+displayRecords();
+
+</script>
+
+</body>
+</html>

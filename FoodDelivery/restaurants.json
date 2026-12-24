@@ -1,0 +1,39 @@
+
+[
+    {
+        "name": "Spice Garden",
+        "category": "South Indian",
+        "location": "Vijayawada",
+        "emoji": "🍛"
+    },
+    {
+        "name": "Urban Pizza",
+        "category": "Italian",
+        "location": "Hyderabad",
+        "emoji": "🍕"
+    },
+    {
+        "name": "Dragon Wok",
+        "category": "Chinese",
+        "location": "Chennai",
+        "emoji": "🥡"
+    },
+    {
+        "name": "Green Bowl",
+        "category": "Healthy Food",
+        "location": "Bangalore",
+        "emoji": "🥗"
+    },
+    {
+        "name": "Burger District",
+        "category": "Fast Food",
+        "location": "Coimbatore",
+        "emoji": "🍔"
+    },
+    {
+        "name": "Sweet Cravings",
+        "category": "Desserts",
+        "location": "Vijayawada",
+        "emoji": "🍰"
+    }
+]

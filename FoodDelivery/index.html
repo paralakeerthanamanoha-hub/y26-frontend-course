@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bite Boulevard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff8ef;
+    color: #39271e;
+}
+
+/* HEADER */
+header {
+    background: #48291f;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    color: #ffb66d;
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #ffb66d;
+}
+
+/* HERO SECTION */
+.hero {
+    background: linear-gradient(120deg, #a94728, #e87938);
+    color: white;
+    padding: 45px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.hero h2 {
+    font-size: 34px;
+    margin: 0;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.hero .food {
+    font-size: 85px;
+}
+
+/* RESTAURANT SECTION */
+main {
+    padding: 35px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: #a94728;
+    font-size: 27px;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+    background: #d95f32;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #48291f;
+    transform: translateY(-3px);
+}
+
+/* RESTAURANT CARDS */
+.restaurants {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 23px;
+    text-align: center;
+    border: 1px solid #f0dfd0;
+    box-shadow: 0 5px 15px #48291f12;
+    transition: transform 0.3s;
+    animation: showCard 0.6s ease both;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.food-icon {
+    font-size: 48px;
+    background: #fff0df;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: auto;
+}
+
+.card h3 {
+    color: #a94728;
+}
+
+.category {
+    background: #fff0df;
+    color: #a94728;
+    padding: 7px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 13px;
+}
+
+.location {
+    color: #78645a;
+    margin-top: 18px;
+}
+
+#message {
+    text-align: center;
+    color: #a94728;
+    margin: 15px;
+}
+
+footer {
+    background: #48291f;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@keyframes showCard {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    .hero {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍊 Bite Boulevard</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#restaurants">Restaurants</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h2>Good Food. Great Mood.</h2>
+        <p>Discover amazing restaurants and explore
+           flavours from different places.</p>
+        <p>✨ Your next favourite meal is waiting!</p>
+    </div>
+
+    <div class="food">🍕🍔</div>
+</section>
+
+<main id="restaurants">
+
+    <div class="section-heading">
+        <h2>Explore Restaurants</h2>
+        <p>Find your favourite food destination!</p>
+    </div>
+
+    <button onclick="loadRestaurants()">
+        🍽️ Load Restaurants
+    </button>
+
+    <p id="message">Click the button to discover restaurants.</p>
+
+    <section class="restaurants" id="restaurantList">
+    </section>
+
+</main>
+
+<footer id="about">
+    <p>© 2026 Bite Boulevard | Made with ❤️ for Food Lovers</p>
+</footer>
+
+<script>
+
+async function loadRestaurants() {
+
+    let list = document.getElementById("restaurantList");
+    let message = document.getElementById("message");
+
+    message.innerText = "Loading delicious restaurants...";
+    list.innerHTML = "";
+
+    try {
+
+        // FETCH JSON DATA
+        let response = await fetch("restaurants.json");
+
+        if (!response.ok) {
+            throw new Error("Unable to load restaurant data.");
+        }
+
+        let restaurants = await response.json();
+
+        // DISPLAY RESTAURANTS
+        restaurants.forEach(restaurant => {
+
+            list.innerHTML += `
+                <article class="card">
+                    <div class="food-icon">
+                        ${restaurant.emoji}
+                    </div>
+
+                    <h3>${restaurant.name}</h3>
+
+                    <span class="category">
+                        ${restaurant.category}
+                    </span>
+
+                    <p class="location">
+                        📍 ${restaurant.location}
+                    </p>
+                </article>
+            `;
+
+        });
+
+        message.innerText =
+            restaurants.length + " restaurants found! Enjoy exploring.";
+
+    }
+
+    catch(error) {
+
+        message.innerText =
+            "⚠️ Oops! " + error.message;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
